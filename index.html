@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XHR Request Example</title>
+</head>
+<body>
+    <h2>Send XHR Request</h2>
+
+    <label>Enter your name:</label>
+    <input type="text" id="name" required>
+    <button onclick="sendRequest()">Send</button>
+
+    <p id="response"></p>
+
+    <script>
+        function sendRequest() {
+            var name = document.getElementById("name").value;
+            var xhttp = new XMLHttpRequest();
+
+            xhttp.onreadystatechange = function() {
+                if (this.readyState === 4 && this.status === 200) {
+                    document.getElementById("response").innerText = this.responseText;
+                }
+            };
+
+            xhttp.open("GET", "server.php?name=" + encodeURIComponent(name), true);
+            xhttp.send();
+        }
+    </script>
+</body>
+</html>
+    
